@@ -1,23 +1,6 @@
-import base64
-
 from openai import OpenAI
 
-from .base import ChatRequest
-
-SYSTEM_PROMPT = (
-    "You are a prototype assistant for comparing a circuit reference image with "
-    "photographs of a breadboard assembly. Describe only observations supported by "
-    "the images and conversation. Distinguish observations from hypotheses, name "
-    "uncertainty, and ask for a clearer view when a connection is obscured. Do not "
-    "claim to have reconstructed all electrical connections, verified circuit "
-    "operation, or detected hidden contact faults. Do not present visual guesses "
-    "as definitive electrical diagnoses."
-)
-
-
-def image_url(mime_type: str, data: bytes) -> str:
-    encoded = base64.b64encode(data).decode("ascii")
-    return f"data:{mime_type};base64,{encoded}"
+from .base import SYSTEM_PROMPT, ChatRequest, image_url
 
 
 class OpenAIProvider:

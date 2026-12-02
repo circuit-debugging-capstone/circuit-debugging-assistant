@@ -1,6 +1,7 @@
 import os
 
 from .base import ChatRequest
+from .gemini_provider import GeminiProvider
 from .openai_provider import OpenAIProvider
 
 
@@ -19,8 +20,9 @@ class MockProvider:
         )
 
 
-def get_provider():
-    provider = os.environ.get("AI_PROVIDER", "openai").lower()
+def get_provider(provider: str | None = None):
+    if provider is None:
+        provider = os.environ.get("AI_PROVIDER", "openai").strip().lower()
     if provider == "mock":
         return MockProvider()
     if provider == "openai":
@@ -31,4 +33,12 @@ def get_provider():
         if not model:
             raise ProviderConfigurationError("AI_MODEL is not configured")
         return OpenAIProvider(api_key=key, model=model)
+    if provider == "gemini":
+        key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not key:
+            raise ProviderConfigurationError("GEMINI_API_KEY is not configured")
+        model = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite").strip()
+        if not model:
+            raise ProviderConfigurationError("GEMINI_MODEL is not configured")
+        return GeminiProvider(api_key=key, model=model)
     raise ProviderConfigurationError(f"AI_PROVIDER '{provider}' is not supported")
