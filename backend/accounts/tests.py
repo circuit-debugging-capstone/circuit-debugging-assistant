@@ -36,12 +36,9 @@ class AccountTests(TestCase):
 
         self.post("sign-out")
         self.assertEqual(self.client.get(self.session_url).json(), {"user": None})
-        self.assertEqual(
-            self.post(
-                "sign-in", {**self.credentials, "password": "incorrect"}
-            ).status_code,
-            401,
-        )
+        rejected = self.post("sign-in", {**self.credentials, "password": "incorrect"})
+        self.assertEqual(rejected.status_code, 401)
+        self.assertIn("__all__", rejected.json()["errors"])
         self.assertEqual(self.client.get(self.session_url).json(), {"user": None})
         self.assertEqual(self.post("sign-in", self.credentials).json(), {"user": user})
         self.assertEqual(self.client.get(self.session_url).json(), {"user": user})
@@ -70,3 +67,17 @@ class AccountTests(TestCase):
         self.client.get(self.session_url)
         for action in ("sign-up", "sign-in", "sign-out"):
             self.assertEqual(self.client.post(f"/api/auth/{action}/").status_code, 403)
+
+    def test_sign_in_requires_credentials(self):
+        self.client.get(self.session_url)
+        response = self.post("sign-in")
+        self.assertEqual(response.status_code, 401)
+        self.assertCountEqual(response.json()["errors"], ["username", "password"])
+
+    def test_account_endpoints_reject_the_wrong_method(self):
+        self.client.get(self.session_url)
+        self.assertEqual(self.post("session").status_code, 405)
+        for action in ("sign-up", "sign-in", "sign-out"):
+            with self.subTest(action=action):
+                response = self.client.get(f"/api/auth/{action}/")
+                self.assertEqual(response.status_code, 405)
