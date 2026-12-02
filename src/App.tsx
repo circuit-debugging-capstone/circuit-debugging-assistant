@@ -77,9 +77,11 @@ function App() {
             </div>
 
             <div className="p-4 h-[70vh]">
+              {/* added */}
               <Circuit
                 images={circuitImages}
                 onFileSelect={handleCircuitPhotoSelect}
+                photoFile={photoFile}
               />
             </div>
           </div>

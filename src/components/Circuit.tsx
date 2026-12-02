@@ -1,4 +1,6 @@
 import { useRef } from "react";
+// added
+import NewBreadboard from "./NewBreadboard";
 
 type CircuitProps = {
   images: {
@@ -7,9 +9,14 @@ type CircuitProps = {
     size: string;
   }[];
   onFileSelect: (file: File) => void;
+  photoFile: File | null;
 };
 
-export default function Circuit({ images, onFileSelect }: CircuitProps) {
+export default function Circuit({
+  images,
+  onFileSelect,
+  photoFile,
+}: CircuitProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -48,7 +55,15 @@ export default function Circuit({ images, onFileSelect }: CircuitProps) {
             key={`${image.name}-${idx}`}
             className="border p-3 w-full mb-5 bg-white"
           >
-            <img src={image.src} alt={image.name} className="mb-3" />
+            {idx === 0 && photoFile ? (
+              <NewBreadboard
+                key={image.src}
+                src={image.src}
+                photo={photoFile}
+              />
+            ) : (
+              <img src={image.src} alt={image.name} className="mb-3" />
+            )}
             <p className="text-sm font-medium">{image.name}</p>
             <p className="text-sm text-gray-500">{image.size}</p>
           </div>
