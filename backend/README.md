@@ -45,3 +45,17 @@ The provider interface is in `chat_api/providers/base.py`. `AI_MODEL` and `OPENA
 The route is intended for local development. Add authentication, request limits, deployment settings, and a deliberate data retention policy before exposing it publicly.
 
 Run tests with `.venv/bin/python manage.py test`.
+
+<!-- added -->
+## Try NewBreadboard
+
+Set `ROBOFLOW_API_KEY` in the terminal that starts Django. In PowerShell, use
+`$env:ROBOFLOW_API_KEY = "your-key"`, then start or restart the backend. Start
+the frontend with `npm run dev` from the project root. In **Actual Circuit
+Photos**, upload a breadboard image and click **Run NewBreadboard**. This sends
+the current photo to Roboflow and displays its bounding boxes and confidence
+scores. It runs independently of chat and only needs a Roboflow key.
+
+`POST /api/breadboard/detect/` also accepts a single `photo` field as
+`multipart/form-data` and returns the image dimensions and detections from
+the [NewBreadboard model, version 3](https://universe.roboflow.com/newbreadboard/newbreadboard).
