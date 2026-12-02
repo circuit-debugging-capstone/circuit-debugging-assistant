@@ -4,19 +4,31 @@ This Django REST Framework service accepts a reference circuit **image**, a brea
 
 ## Start locally
 
-Use Python 3.12 or newer. From `backend/`:
+Use Python 3.12 or newer and PostgreSQL 17. From `backend/`, copy
+`.env.example` to `.env` if you don't already have a local file. Set the
+`POSTGRES_*` values shown in the example. An AI key is optional for account work.
+
+Start the database and the Django API from the same directory:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+set -a
+. ./.env
+set +a
+docker compose up -d --wait db
 .venv/bin/python manage.py migrate
-export OPENAI_API_KEY="your-key"
-export AI_PROVIDER=openai
-export AI_MODEL=gpt-6-astra
 .venv/bin/python manage.py runserver 127.0.0.1:8000
 ```
 
-Keep the key in your local environment. `.env` files are ignored, but Django does not load them automatically. Restart the server after changing environment variables.
+Compose exposes PostgreSQL on `127.0.0.1:5433`. `docker compose stop db`
+stops it and preserves the data in the named volume. To use an existing
+PostgreSQL server, point the five `POSTGRES_*` settings at a dedicated database
+owned by your development user and skip the Compose command. Django's test
+runner needs the development user to be able to create a separate test database.
+
+Keep credentials in your local environment. Django reads exported variables.
+After editing `.env`, repeat the export step and restart Django.
 
 The local Vite frontend at `localhost:5173` or `127.0.0.1:5173` is allowed to call this route directly.
 
@@ -24,7 +36,7 @@ The local Vite frontend at `localhost:5173` or `127.0.0.1:5173` is allowed to ca
 
 Run the database migrations and start Django as shown above. The account
 endpoints work without an AI key. Django hashes passwords and stores users
-and sessions in `backend/db.sqlite3`.
+and sessions in PostgreSQL.
 With `DJANGO_DEBUG=false`, set `DJANGO_SECRET_KEY` and serve the app over HTTPS
 so the browser can send the secure session cookie.
 
