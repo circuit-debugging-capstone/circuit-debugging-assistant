@@ -13,10 +13,21 @@ type ChatbotProps = {
 const API_URL = import.meta.env.VITE_CHAT_API_URL || "/api/chat/";
 
 export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
-  const [messages, setMessages] = useState<ChatTurn[]>([]);
+  const [provider, setProvider] = useState("");
+  const [conversations, setConversations] = useState<
+    Record<string, ChatTurn[]>
+  >({});
+  const messages = conversations[provider] ?? [];
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  function appendMessage(turn: ChatTurn) {
+    setConversations((previous) => ({
+      ...previous,
+      [provider]: [...(previous[provider] ?? []), turn],
+    }));
+  }
 
   async function handleSend() {
     const trimmed = input.trim();
@@ -38,7 +49,7 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
     }));
 
     const userTurn: ChatTurn = { role: "user", content: trimmed };
-    setMessages((prev) => [...prev, userTurn]);
+    appendMessage(userTurn);
     setInput("");
 
     try {
@@ -47,6 +58,7 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
       formData.append("photo", photoFile);
       formData.append("message", trimmed);
       formData.append("history", JSON.stringify(priorHistory));
+      if (provider) formData.append("provider", provider);
 
       const response = await fetch(API_URL, {
         method: "POST",
@@ -64,10 +76,7 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
         throw new Error(errMsg);
       }
 
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data.reply },
-      ]);
+      appendMessage({ role: "assistant", content: data.reply });
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Failed to connect to backend.";
@@ -81,6 +90,22 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
     <section className="w-120 border p-3 flex flex-col h-full">
       <div>
         <h2 className="font-bold">Circuit Photos Chat</h2>
+        <label className="mt-2 flex items-center gap-2 text-sm">
+          Chat provider
+          <select
+            className="border bg-white px-2 py-1"
+            value={provider}
+            disabled={isLoading}
+            onChange={(event) => {
+              setProvider(event.target.value);
+              setError(null);
+            }}
+          >
+            <option value="">Server default</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+        </label>
       </div>
 
       <hr className="-mx-3 mt-3 mb-3" />
