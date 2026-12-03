@@ -5,7 +5,18 @@ This Django REST Framework service accepts a reference circuit **image**, a brea
 ## Start locally
 
 Use Python 3.12 or newer. From `backend/`, copy `.env.example` to `.env`
-if you don't already have one. Add the API key for the provider you want to use.
+if you don't already have one. Fill in the key for the provider you want to try.
+
+| Chat provider | Key in `backend/.env` | Model setting and default | Get a key |
+| --- | --- | --- | --- |
+| OpenAI | `OPENAI_API_KEY` | `AI_MODEL=gpt-6-astra` | [OpenAI API keys](https://platform.openai.com/api-keys) |
+| Google Gemini | `GEMINI_API_KEY` | `GEMINI_MODEL=gemini-3.1-flash-lite` | [Google AI Studio](https://aistudio.google.com/apikey) |
+
+One key is enough to use that provider. Add both keys if you want to switch
+between providers in chat. **Server default** uses `AI_PROVIDER=openai`
+unless you change it to `gemini` in `.env`.
+
+Run these commands from `backend/` to load your settings and start Django.
 
 ```sh
 python3 -m venv .venv
@@ -18,11 +29,8 @@ set +a
 
 After editing `.env`, load it into your shell again and restart Django.
 
-To use Gemini, set `GEMINI_API_KEY` on the backend and choose **Google Gemini**
-in the chat. Get a key from [Google AI Studio](https://aistudio.google.com/apikey).
-You can configure either provider or both. Gemini uses `gemini-3.1-flash-lite`
-by default. Set `GEMINI_MODEL` to use another Gemini model that accepts images.
-Each selection keeps its own conversation while the page is open. Sending a
+Choose **OpenAI** or **Google Gemini** in the chat. Each selection keeps
+its own conversation while the page is open. Sending a
 message shares the reference image, board photo, and recent turns from that
 conversation with the selected provider.
 
@@ -50,8 +58,7 @@ curl -F 'reference=@reference.png' -F 'photo=@breadboard.jpg' \
   http://127.0.0.1:8000/api/chat/
 ```
 
-OpenAI uses `AI_MODEL` and `OPENAI_API_KEY`. Gemini uses `GEMINI_MODEL` and
-`GEMINI_API_KEY`. Both implement `reply(ChatRequest)` in `chat_api/providers/`.
+Both providers implement `reply(ChatRequest)` in `chat_api/providers/`.
 
 The route is intended for local development. Add authentication, request limits, deployment settings, and a deliberate data retention policy before exposing it publicly.
 
