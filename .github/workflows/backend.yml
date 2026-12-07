@@ -7,6 +7,26 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_DB: circuit_debugger
+      POSTGRES_USER: circuit_debugger
+      POSTGRES_PASSWORD: ci-test-only
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: circuit_debugger
+          POSTGRES_USER: circuit_debugger
+          POSTGRES_PASSWORD: ci-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U circuit_debugger -d circuit_debugger"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: download code
         uses: actions/checkout@v6
