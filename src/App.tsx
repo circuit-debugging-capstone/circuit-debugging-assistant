@@ -5,6 +5,9 @@ import Circuit from "./components/Circuit";
 import Chatbot from "./components/Chatbot";
 import breadboardImage from "./assets/breadboard.jpg";
 
+import SignUp from "./components/SignUp";
+import SignIn from "./components/SignIn";
+
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -55,7 +58,20 @@ function App() {
     ]);
   }
 
+  const [isSignUp, setIsSignUp] = useState(false);
+
   return (
+
+    <div>
+      {isSignUp ? (
+        <SignUp onSwitch={() => setIsSignUp(false)} />
+      ) : (
+        <SignIn onSwitch={() => setIsSignUp(true)} />
+      )}
+    </div>
+
+    /*
+
     <div className="min-h-screen font-serif">
       <Header />
 
@@ -94,6 +110,8 @@ function App() {
         </div>
       </div>
     </div>
+
+    */
   );
 }
 
