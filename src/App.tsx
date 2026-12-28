@@ -8,10 +8,21 @@ import breadboardImage from "./assets/breadboard.jpg";
 import SignUp from "./components/SignUp";
 import SignIn from "./components/SignIn";
 
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function getCsrfToken() {
+  const cookie = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("csrftoken="));
+
+  return cookie ? cookie.split("=")[1] : "";
 }
 
 function App() {
@@ -58,60 +69,104 @@ function App() {
     ]);
   }
 
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [user, setUser] = useState<{ username: string } | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function checkSession() {
+      try {
+        const response = await fetch(
+          "http://localhost:8000/api/auth/session/",
+          { credentials: "include" }
+        );
+
+        const data = await response.json();
+        setUser(data.user);
+      } catch (error) {
+        console.error("Failed to check session:", error);
+        setUser(null);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    checkSession();
+  }, []);
+
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
+
+  async function handleLogout() {
+      const response = await fetch(
+        "http://localhost:8000/api/auth/sign-out/",
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "X-CSRFToken": getCsrfToken(),
+          },
+        }
+      );
+
+      if (response.ok) {
+        setUser(null);
+      }
+  }
 
   return (
 
-    <div>
-      {isSignUp ? (
-        <SignUp onSwitch={() => setIsSignUp(false)} />
-      ) : (
-        <SignIn onSwitch={() => setIsSignUp(true)} />
-      )}
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/signup" />} />
+        <Route path="/signup" element={<SignUp onLogin={setUser}/>} />
+        <Route path="/signin" element={<SignIn onLogin={setUser}/>} />
+        <Route path="/home" element={user ? 
 
-    /*
+          <div className="min-h-screen font-serif">
+            <Header user={user} onLogout={handleLogout}/>
 
-    <div className="min-h-screen font-serif">
-      <Header />
+            <div className="flex">
+              <div>
+                <h2 className="mt-5 text-2xl font-bold px-4">
+                  Visual Circuit Inspector
+                </h2>
+                <div className="flex">
+                  <div className="p-4">
+                    <Schematic
+                      fileName={referenceFile?.name ?? "reference_circuit.jpg"}
+                      fileSize={
+                        referenceFile ? formatFileSize(referenceFile.size) : "1.8 MB"
+                      }
+                      previewUrl={referencePreview}
+                      onFileSelect={handleSchematicSelect}
+                    />
+                  </div>
 
-      <div className="flex">
-        <div>
-          <h2 className="mt-5 text-2xl font-bold px-4">
-            Visual Circuit Inspector
-          </h2>
-          <div className="flex">
-            <div className="p-4">
-              <Schematic
-                fileName={referenceFile?.name ?? "reference_circuit.jpg"}
-                fileSize={
-                  referenceFile ? formatFileSize(referenceFile.size) : "1.8 MB"
-                }
-                previewUrl={referencePreview}
-                onFileSelect={handleSchematicSelect}
-              />
-            </div>
+                  <div className="p-4 h-[70vh]">
+                    <Circuit
+                      images={circuitImages}
+                      onFileSelect={handleCircuitPhotoSelect}
+                    />
+                  </div>
+                </div>
+              </div>
 
-            <div className="p-4 h-[70vh]">
-              <Circuit
-                images={circuitImages}
-                onFileSelect={handleCircuitPhotoSelect}
-              />
+              <div>
+                <h2 className="mt-5 text-2xl font-bold px-4">Circuit Assistant</h2>
+
+                <div className="p-4 h-[70vh]">
+                  <Chatbot referenceFile={referenceFile} photoFile={photoFile} />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div>
-          <h2 className="mt-5 text-2xl font-bold px-4">Circuit Assistant</h2>
+          : <Navigate to="/signin" />
 
-          <div className="p-4 h-[70vh]">
-            <Chatbot referenceFile={referenceFile} photoFile={photoFile} />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    */
+        } />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

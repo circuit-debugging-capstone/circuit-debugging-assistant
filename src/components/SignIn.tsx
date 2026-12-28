@@ -4,9 +4,56 @@
 
 //#060E20 (darker black)
 
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
+function getCsrfToken() {
+  const cookie = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("csrftoken="));
 
-function SignIn({ onSwitch }: { onSwitch: () => void }) {
+  return cookie ? cookie.split("=")[1] : "";
+}
+
+function SignIn({ onLogin }: {
+  onLogin: (user: { username: string }) => void;
+}) {
+
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    await fetch("http://localhost:8000/api/auth/session/", {
+      credentials: "include",
+    });
+
+    const csrfToken = getCsrfToken();
+
+    const response = await fetch("http://localhost:8000/api/auth/sign-in/", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-CSRFToken": csrfToken,
+      },
+      body: new URLSearchParams({
+        username: username,
+        password: password,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      onLogin(data.user);
+      navigate("/home");
+    }
+
+  }
+
   return (
     <div className="flex justify-center items-center min-h-screen bg-[#030712] text-white">
       <div className="border border-[#262626] p-8 rounded flex flex-col gap-5 w-120 h-120 bg-[#0F172A]">
@@ -14,23 +61,35 @@ function SignIn({ onSwitch }: { onSwitch: () => void }) {
 
       <p>Sign in to catch circuit errors and get step-by-step fix guidance.</p>
 
-      <form className="flex flex-col gap-5">
+      <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
         <div className="flex flex-col">
-          <label className="font-bold">Email</label>
-          <input className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border" type="email" placeholder="Enter your email" />
+          <label className="font-bold">Username</label>
+          <input 
+            className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border" 
+            type="text" 
+            placeholder="Enter your name" 
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
         </div>
 
         <div className="flex flex-col">
           <label className="font-bold">Password</label>
-          <input className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border" type="password" placeholder="Enter your password" />
+          <input 
+            className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border" 
+            type="password" 
+            placeholder="Enter your password" 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
 
-        <button type="button" className="border border-[#00B8D4] cursor-pointer hover:scale-102 hover:bg-[#66F0FF] p-2 font-bold bg-[#00E5FF] rounded text-[#060E20]">Sign In</button>
+        <button type="submit" className="border border-[#00B8D4] cursor-pointer hover:scale-102 hover:bg-[#66F0FF] p-2 font-bold bg-[#00E5FF] rounded text-[#060E20]">Sign In</button>
       </form>
 
       <p className="text-center">
         New to Circuit Buddy?{" "}
-        <button onClick={onSwitch} className="cursor-pointer hover:text-[#66F0FF] hover:underline font-bold text-[#00E5FF]" type="button">Create an account</button>
+        <button onClick={() => navigate("/signup")} className="cursor-pointer hover:text-[#66F0FF] hover:underline font-bold text-[#00E5FF]" type="button">Create an account</button>
       </p>
       </div>
     </div>
