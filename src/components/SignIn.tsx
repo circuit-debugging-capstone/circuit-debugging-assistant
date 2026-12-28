@@ -15,10 +15,11 @@ function getCsrfToken() {
   return cookie ? cookie.split("=")[1] : "";
 }
 
-function SignIn({ onLogin }: {
+function SignIn({
+  onLogin,
+}: {
   onLogin: (user: { username: string }) => void;
 }) {
-
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -51,46 +52,58 @@ function SignIn({ onLogin }: {
       onLogin(data.user);
       navigate("/home");
     }
-
   }
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-[#030712] text-white">
       <div className="border border-[#262626] p-8 rounded flex flex-col gap-5 w-120 h-120 bg-[#0F172A]">
-      <h1 className="text-3xl font-bold">Sign In to Circuit Buddy</h1>
+        <h1 className="text-3xl font-bold">Sign In to Circuit Buddy</h1>
 
-      <p>Sign in to catch circuit errors and get step-by-step fix guidance.</p>
+        <p>
+          Sign in to catch circuit errors and get step-by-step fix guidance.
+        </p>
 
-      <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-        <div className="flex flex-col">
-          <label className="font-bold">Username</label>
-          <input 
-            className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border" 
-            type="text" 
-            placeholder="Enter your name" 
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-        </div>
+        <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+          <div className="flex flex-col">
+            <label className="font-bold">Username</label>
+            <input
+              className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
+              type="text"
+              placeholder="Enter your name"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+          </div>
 
-        <div className="flex flex-col">
-          <label className="font-bold">Password</label>
-          <input 
-            className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border" 
-            type="password" 
-            placeholder="Enter your password" 
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
+          <div className="flex flex-col">
+            <label className="font-bold">Password</label>
+            <input
+              className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
 
-        <button type="submit" className="border border-[#00B8D4] cursor-pointer hover:scale-102 hover:bg-[#66F0FF] p-2 font-bold bg-[#00E5FF] rounded text-[#060E20]">Sign In</button>
-      </form>
+          <button
+            type="submit"
+            className="border border-[#00B8D4] cursor-pointer hover:scale-102 hover:bg-[#66F0FF] p-2 font-bold bg-[#00E5FF] rounded text-[#060E20]"
+          >
+            Sign In
+          </button>
+        </form>
 
-      <p className="text-center">
-        New to Circuit Buddy?{" "}
-        <button onClick={() => navigate("/signup")} className="cursor-pointer hover:text-[#66F0FF] hover:underline font-bold text-[#00E5FF]" type="button">Create an account</button>
-      </p>
+        <p className="text-center">
+          New to Circuit Buddy?{" "}
+          <button
+            onClick={() => navigate("/signup")}
+            className="cursor-pointer hover:text-[#66F0FF] hover:underline font-bold text-[#00E5FF]"
+            type="button"
+          >
+            Create an account
+          </button>
+        </p>
       </div>
     </div>
   );
