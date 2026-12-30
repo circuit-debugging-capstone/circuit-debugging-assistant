@@ -1,5 +1,3 @@
-
-
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Schematic from "./components/Schematic";

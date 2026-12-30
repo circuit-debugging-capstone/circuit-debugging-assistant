@@ -121,7 +121,6 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
                 <img src={user} alt="User" className="h-7 w-7" />
               </div>
             )}
-
           </div>
         ))}
 
@@ -180,7 +179,11 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
           ) : (
             <>
               Send
-              <img src={send} alt="send icon" className="h-7 w-7 object-contain" />
+              <img
+                src={send}
+                alt="send icon"
+                className="h-7 w-7 object-contain"
+              />
             </>
           )}
         </button>

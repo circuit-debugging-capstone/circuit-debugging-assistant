@@ -19,14 +19,17 @@ export default function Circuit({ images, onFileSelect }: CircuitProps) {
         <h2 className="font-bold">Actual Circuit Photos</h2>
 
         <button
-            type="button"
-            className="flex items-center gap-2 text-[#00E5FF] px-3 py-1 font-bold cursor-pointer hover:underline"
-            onClick={() => fileInputRef.current?.click()}
+          type="button"
+          className="flex items-center gap-2 text-[#00E5FF] px-3 py-1 font-bold cursor-pointer hover:underline"
+          onClick={() => fileInputRef.current?.click()}
         >
-          <img src={upload} alt="upload icon" className="h-6 w-6 object-contain" />
+          <img
+            src={upload}
+            alt="upload icon"
+            className="h-6 w-6 object-contain"
+          />
           Upload New
         </button>
-
 
         <input
           ref={fileInputRef}
