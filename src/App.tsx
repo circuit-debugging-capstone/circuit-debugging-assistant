@@ -1,3 +1,5 @@
+
+
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Schematic from "./components/Schematic";
@@ -56,7 +58,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen font-serif">
+    <div className="min-h-screen h-full font-serif bg-[#030712] text-white">
       <Header />
 
       <div className="flex">
@@ -65,7 +67,7 @@ function App() {
             Visual Circuit Inspector
           </h2>
           <div className="flex">
-            <div className="p-4">
+            <div className="p-4 ">
               <Schematic
                 fileName={referenceFile?.name ?? "reference_circuit.jpg"}
                 fileSize={
@@ -76,7 +78,7 @@ function App() {
               />
             </div>
 
-            <div className="p-4 h-[70vh]">
+            <div className="p-4 h-[70vh] ">
               <Circuit
                 images={circuitImages}
                 onFileSelect={handleCircuitPhotoSelect}
@@ -88,7 +90,7 @@ function App() {
         <div>
           <h2 className="mt-5 text-2xl font-bold px-4">Circuit Assistant</h2>
 
-          <div className="p-4 h-[70vh]">
+          <div className="p-4 h-[70vh] ">
             <Chatbot referenceFile={referenceFile} photoFile={photoFile} />
           </div>
         </div>

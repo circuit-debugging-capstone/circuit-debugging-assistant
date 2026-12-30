@@ -1,4 +1,7 @@
 import { useState } from "react";
+import send from "../assets/send.png";
+import user from "../assets/user.png";
+import robot from "../assets/robot.png";
 
 export type ChatTurn = {
   role: "user" | "assistant";
@@ -78,12 +81,12 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
   }
 
   return (
-    <section className="w-120 border p-3 flex flex-col h-full">
+    <section className="w-120 p-3 flex flex-col h-full bg-[#111D35] rounded-xl">
       <div>
         <h2 className="font-bold">Circuit Photos Chat</h2>
       </div>
 
-      <hr className="-mx-3 mt-3 mb-3" />
+      <div className="my-3" />
 
       <div className="space-y-3 min-h-0 flex-1 overflow-y-auto pr-1">
         {messages.length === 0 && (
@@ -95,23 +98,36 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
         {messages.map((turn, index) => (
           <div
             key={index}
-            className={`flex ${
-              turn.role === "user" ? "justify-start" : "justify-end"
+            className={`flex items-center gap-2 ${
+              turn.role === "user" ? "justify-end" : "justify-start"
             }`}
           >
+            {turn.role === "assistant" && (
+              <div className="bg-[#263653] rounded-full p-2 shrink-0">
+                <img src={robot} alt="Robot" className="h-7 w-7" />
+              </div>
+            )}
+
             <p
-              className={`border p-2 max-w-[85%] whitespace-pre-wrap ${
-                turn.role === "user" ? "bg-white" : "bg-gray-100"
+              className={` rounded-xl p-2 max-w-[85%] whitespace-pre-wrap text-white ${
+                turn.role === "user" ? "bg-[#176078]" : "bg-[#344766]"
               }`}
             >
               {turn.content}
             </p>
+
+            {turn.role === "user" && (
+              <div className="bg-[#263653] rounded-full p-2 shrink-0">
+                <img src={user} alt="User" className="h-7 w-7" />
+              </div>
+            )}
+
           </div>
         ))}
 
         {isLoading && (
           <div className="flex justify-end">
-            <p className="border p-2 bg-gray-50 text-gray-500 italic">
+            <p className="rounded-xl p-2 bg-[#344766] text-gray-500 italic">
               Analyzing circuit images...
             </p>
           </div>
@@ -124,7 +140,7 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
         </div>
       )}
 
-      <div className="flex gap-2 mt-3 shrink-0">
+      <div className="flex gap-2 mt-3 shrink-0 rounded-xl">
         <input
           type="text"
           maxLength={2000}
@@ -135,15 +151,38 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
           }}
           placeholder="Ask about your circuit..."
           disabled={isLoading}
-          className="flex-1 border px-3 py-2"
+          className="flex-1 px-3 py-2 rounded-xl bg-[#030712] outline-none focus:ring-2 focus:ring-[#00E5FF]"
         />
         <button
           type="button"
           onClick={handleSend}
           disabled={isLoading || !input.trim()}
-          className="border font-bold px-3 py-2 cursor-pointer disabled:opacity-50"
+          className="
+            flex flex-row items-center justify-center gap-1s
+            bg-[#00E5FF] 
+            text-black 
+            rounded-md
+            border 
+            font-bold 
+            px-3 py-2 
+
+            hover:enabled:bg-[#33EFFF] 
+            hover:enabled:scale-[1.02] 
+            active:enabled:scale-[0.98] 
+            enabled:cursor-pointer 
+
+            disabled:opacity-50
+            disabled:cursor-not-allowed
+          "
         >
-          {isLoading ? "..." : "Send"}
+          {isLoading ? (
+            "..."
+          ) : (
+            <>
+              Send
+              <img src={send} alt="send icon" className="h-7 w-7 object-contain" />
+            </>
+          )}
         </button>
       </div>
     </section>

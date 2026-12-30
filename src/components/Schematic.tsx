@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import upload from "../assets/upload.png";
 
 type SchematicProps = {
   fileName?: string;
@@ -10,22 +11,27 @@ type SchematicProps = {
 export default function Schematic({
   fileName,
   fileSize,
-  previewUrl,
+  previewUrl, 
   onFileSelect,
 }: SchematicProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <section className="w-120 p-2 border">
-      <div className="flex items-center justify-between">
+    <section className="w-120 p-2 bg-[#111D35] rounded-xl">
+      <div className="flex items-center justify-between ">
         <h2 className="font-bold">Reference Schematic</h2>
+
         <button
-          type="button"
-          className="border px-3 py-1 font-bold cursor-pointer"
-          onClick={() => fileInputRef.current?.click()}
+            type="button"
+            className="flex items-center gap-2 text-[#00E5FF] px-3 py-1 font-bold cursor-pointer hover:underline"
+            onClick={() => fileInputRef.current?.click()}
         >
+
+          <img src={upload} alt="upload icon" className="h-6 w-6 object-contain" />
           Replace
+
         </button>
+
 
         <input
           ref={fileInputRef}
@@ -41,13 +47,13 @@ export default function Schematic({
         />
       </div>
 
-      <hr className="-mx-2 mt-2 mb-2" />
+      <div className="my-2" />
 
-      <div className="border border-dashed gray-400 bg-gray-50 p-10 flex flex-col items-center justify-center">
+      <div className="border-3 border-dashed border-[#344766] bg-[#030712] p-10 flex flex-col items-center justify-center">
         <p className="text-lg mb-6">Upload Reference Image (PNG, JPG, WebP)</p>
 
         {fileName && fileSize && (
-          <div className="border p-3 w-full bg-white">
+          <div className="border border-[#344766] p-3 w-full bg-[#111D35] rounded-lg">
             {previewUrl && (
               <img
                 src={previewUrl}
