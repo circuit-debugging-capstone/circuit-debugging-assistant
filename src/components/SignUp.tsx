@@ -59,7 +59,7 @@ function SignUp({
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-[#030712] text-white">
-      <div className="border border-[#262626] p-8 rounded flex flex-col gap-5 w-130 h-130 bg-[#0F172A]">
+      <div className="border border-[#262626] p-8 rounded flex flex-col gap-5 w-130 h-130 bg-[#111D35]">
         <h1 className="text-3xl font-bold">Create your account</h1>
 
         <p>Identify circuit errors and get clear fixes in seconds.</p>
@@ -68,7 +68,7 @@ function SignUp({
           <div className="flex flex-col">
             <label className="font-bold">Username</label>
             <input
-              className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
+              className="border border-[#262626] bg-[#030712] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
               type="text"
               placeholder="Enter your name"
               value={username}
@@ -79,7 +79,7 @@ function SignUp({
           <div className="flex flex-col">
             <label className="font-bold">Password</label>
             <input
-              className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
+              className="border border-[#262626] bg-[#030712] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
               type="password"
               placeholder="Enter your password"
               value={password}
@@ -90,7 +90,7 @@ function SignUp({
           <div className="flex flex-col">
             <label className="font-bold">Confirm Password</label>
             <input
-              className="border border-[#262626] bg-[#060E20] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
+              className="border border-[#262626] bg-[#030712] p-2 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] rounded border"
               type="password"
               placeholder="Enter your password"
               value={confirmPassword}
