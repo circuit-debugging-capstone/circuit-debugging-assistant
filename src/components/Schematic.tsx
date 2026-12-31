@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import upload from "../assets/upload.png";
 
 type SchematicProps = {
   fileName?: string;
@@ -16,14 +17,20 @@ export default function Schematic({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <section className="w-120 p-2 border">
-      <div className="flex items-center justify-between">
+    <section className="flex min-w-0 flex-col rounded-xl bg-[var(--workbench-panel)] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">Reference Schematic</h2>
+
         <button
           type="button"
-          className="border px-3 py-1 font-bold cursor-pointer"
+          className="flex cursor-pointer items-center gap-2 px-2 py-1 font-bold text-[color:var(--workbench-accent)] hover:underline"
           onClick={() => fileInputRef.current?.click()}
         >
+          <img
+            src={upload}
+            alt="upload icon"
+            className="h-6 w-6 object-contain"
+          />
           Replace
         </button>
 
@@ -41,13 +48,15 @@ export default function Schematic({
         />
       </div>
 
-      <hr className="-mx-2 mt-2 mb-2" />
+      <div className="my-2" />
 
-      <div className="border border-dashed gray-400 bg-gray-50 p-10 flex flex-col items-center justify-center">
-        <p className="text-lg mb-6">Upload Reference Image (PNG, JPG, WebP)</p>
+      <div className="flex flex-1 flex-col items-center justify-center border border-dashed border-[var(--workbench-border)] bg-[var(--workbench-canvas)] p-3">
+        <p className="mb-4 text-center text-sm">
+          Upload Reference Image (PNG, JPG, WebP)
+        </p>
 
         {fileName && fileSize && (
-          <div className="border p-3 w-full bg-white">
+          <div className="w-full rounded-lg border border-[var(--workbench-border)] bg-[var(--workbench-panel)] p-3">
             {previewUrl && (
               <img
                 src={previewUrl}
@@ -55,8 +64,10 @@ export default function Schematic({
                 className="mb-3 max-h-60 object-contain mx-auto"
               />
             )}
-            <p className="text-sm font-medium">{fileName}</p>
-            <p className="text-sm text-gray-500">{fileSize}</p>
+            <p className="text-sm font-medium break-all">{fileName}</p>
+            <p className="text-sm text-[color:var(--workbench-muted)]">
+              {fileSize}
+            </p>
           </div>
         )}
       </div>
