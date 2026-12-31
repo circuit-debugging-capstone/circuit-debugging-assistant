@@ -5,6 +5,8 @@ import Circuit from "./components/Circuit";
 import Chatbot from "./components/Chatbot";
 import breadboardImage from "./assets/breadboard.jpg";
 
+const appearances = ["Original", "Dark", "Light"] as const;
+
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -12,6 +14,8 @@ function formatFileSize(bytes: number): string {
 }
 
 function App() {
+  const [appearance, setAppearance] =
+    useState<(typeof appearances)[number]>("Original");
   const [referenceFile, setReferenceFile] = useState<File | null>(null);
   const [referencePreview, setReferencePreview] = useState<string | undefined>(
     breadboardImage,
@@ -56,42 +60,60 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen h-full font-serif bg-[#030712] text-white">
-      <Header />
+    <div className="workbench" data-appearance={appearance.toLowerCase()}>
+      <div className="workbench-toolbar">
+        <Header />
+        <div className="appearance-picker" role="group" aria-label="Appearance">
+          {appearances.map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={appearance === option}
+              onClick={() => setAppearance(option)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <div className="flex">
-        <div>
-          <h2 className="mt-5 text-2xl font-bold px-4">
-            Visual Circuit Inspector
+      <div className="workbench-layout">
+        <aside className="workbench-sidebar" aria-labelledby="sessions-heading">
+          <h2 id="sessions-heading">Sessions</h2>
+          <ul>
+            <li aria-current="true">
+              LED Indicator Lab
+              <span>Current sample</span>
+            </li>
+            <li>Voltage Divider Check</li>
+            <li>Timer Breadboard</li>
+          </ul>
+        </aside>
+
+        <main className="workbench-main">
+          <h1 className="workbench-title">Visual Circuit Inspector</h1>
+          <div className="workbench-previews">
+            <Schematic
+              fileName={referenceFile?.name ?? "reference_circuit.jpg"}
+              fileSize={
+                referenceFile ? formatFileSize(referenceFile.size) : "1.8 MB"
+              }
+              previewUrl={referencePreview}
+              onFileSelect={handleSchematicSelect}
+            />
+            <Circuit
+              images={circuitImages}
+              onFileSelect={handleCircuitPhotoSelect}
+            />
+          </div>
+        </main>
+
+        <aside className="workbench-chat" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading" className="workbench-title">
+            Circuit Assistant
           </h2>
-          <div className="flex">
-            <div className="p-4 ">
-              <Schematic
-                fileName={referenceFile?.name ?? "reference_circuit.jpg"}
-                fileSize={
-                  referenceFile ? formatFileSize(referenceFile.size) : "1.8 MB"
-                }
-                previewUrl={referencePreview}
-                onFileSelect={handleSchematicSelect}
-              />
-            </div>
-
-            <div className="p-4 h-[70vh] ">
-              <Circuit
-                images={circuitImages}
-                onFileSelect={handleCircuitPhotoSelect}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h2 className="mt-5 text-2xl font-bold px-4">Circuit Assistant</h2>
-
-          <div className="p-4 h-[70vh] ">
-            <Chatbot referenceFile={referenceFile} photoFile={photoFile} />
-          </div>
-        </div>
+          <Chatbot referenceFile={referenceFile} photoFile={photoFile} />
+        </aside>
       </div>
     </div>
   );

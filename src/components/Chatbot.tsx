@@ -81,14 +81,14 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
   }
 
   return (
-    <section className="w-120 p-3 flex flex-col h-full bg-[#111D35] rounded-xl">
+    <section className="flex min-h-[25rem] flex-col rounded-xl bg-[var(--workbench-panel)] p-3">
       <div>
         <h2 className="font-bold">Circuit Photos Chat</h2>
       </div>
 
       <div className="my-3" />
 
-      <div className="space-y-3 min-h-0 flex-1 overflow-y-auto pr-1">
+      <div className="max-h-[24rem] min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
         {messages.length === 0 && (
           <p>
             Both panels start with the same sample photo. Upload your schematic
@@ -103,21 +103,23 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
             }`}
           >
             {turn.role === "assistant" && (
-              <div className="bg-[#263653] rounded-full p-2 shrink-0">
+              <div className="shrink-0 rounded-full bg-[var(--workbench-active)] p-2">
                 <img src={robot} alt="Robot" className="h-7 w-7" />
               </div>
             )}
 
             <p
-              className={` rounded-xl p-2 max-w-[85%] whitespace-pre-wrap text-white ${
-                turn.role === "user" ? "bg-[#176078]" : "bg-[#344766]"
+              className={`max-w-[85%] min-w-0 rounded-xl p-2 break-words whitespace-pre-wrap ${
+                turn.role === "user"
+                  ? "bg-[var(--workbench-accent-fill)] text-[color:var(--workbench-on-accent)]"
+                  : "bg-[var(--workbench-message)]"
               }`}
             >
               {turn.content}
             </p>
 
             {turn.role === "user" && (
-              <div className="bg-[#263653] rounded-full p-2 shrink-0">
+              <div className="shrink-0 rounded-full bg-[var(--workbench-active)] p-2">
                 <img src={user} alt="User" className="h-7 w-7" />
               </div>
             )}
@@ -126,7 +128,7 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
 
         {isLoading && (
           <div className="flex justify-end">
-            <p className="rounded-xl p-2 bg-[#344766] text-gray-500 italic">
+            <p className="rounded-xl bg-[var(--workbench-message)] p-2 text-[color:var(--workbench-muted)] italic">
               Analyzing circuit images...
             </p>
           </div>
@@ -150,22 +152,22 @@ export default function Chatbot({ referenceFile, photoFile }: ChatbotProps) {
           }}
           placeholder="Ask about your circuit..."
           disabled={isLoading}
-          className="flex-1 px-3 py-2 rounded-xl bg-[#030712] outline-none focus:ring-2 focus:ring-[#00E5FF]"
+          className="min-w-0 flex-1 rounded-xl bg-[var(--workbench-canvas)] px-3 py-2 outline-none focus:ring-2 focus:ring-[var(--workbench-accent)]"
         />
         <button
           type="button"
           onClick={handleSend}
           disabled={isLoading || !input.trim()}
           className="
-            flex flex-row items-center justify-center gap-1s
-            bg-[#00E5FF] 
-            text-black 
+            flex flex-row items-center justify-center gap-1
+            bg-[var(--workbench-primary)]
+            text-[color:var(--workbench-on-primary)]
             rounded-md
             border 
             font-bold 
             px-3 py-2 
 
-            hover:enabled:bg-[#33EFFF] 
+            hover:enabled:bg-[var(--workbench-primary-hover)]
             hover:enabled:scale-[1.02] 
             active:enabled:scale-[0.98] 
             enabled:cursor-pointer 

@@ -17,13 +17,13 @@ export default function Schematic({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <section className="w-120 p-2 bg-[#111D35] rounded-xl">
-      <div className="flex items-center justify-between ">
+    <section className="flex min-w-0 flex-col rounded-xl bg-[var(--workbench-panel)] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">Reference Schematic</h2>
 
         <button
           type="button"
-          className="flex items-center gap-2 text-[#00E5FF] px-3 py-1 font-bold cursor-pointer hover:underline"
+          className="flex cursor-pointer items-center gap-2 px-2 py-1 font-bold text-[color:var(--workbench-accent)] hover:underline"
           onClick={() => fileInputRef.current?.click()}
         >
           <img
@@ -50,11 +50,13 @@ export default function Schematic({
 
       <div className="my-2" />
 
-      <div className="border-3 border-dashed border-[#344766] bg-[#030712] p-10 flex flex-col items-center justify-center">
-        <p className="text-lg mb-6">Upload Reference Image (PNG, JPG, WebP)</p>
+      <div className="flex flex-1 flex-col items-center justify-center border border-dashed border-[var(--workbench-border)] bg-[var(--workbench-canvas)] p-3">
+        <p className="mb-4 text-center text-sm">
+          Upload Reference Image (PNG, JPG, WebP)
+        </p>
 
         {fileName && fileSize && (
-          <div className="border border-[#344766] p-3 w-full bg-[#111D35] rounded-lg">
+          <div className="w-full rounded-lg border border-[var(--workbench-border)] bg-[var(--workbench-panel)] p-3">
             {previewUrl && (
               <img
                 src={previewUrl}
@@ -62,8 +64,10 @@ export default function Schematic({
                 className="mb-3 max-h-60 object-contain mx-auto"
               />
             )}
-            <p className="text-sm font-medium">{fileName}</p>
-            <p className="text-sm text-gray-500">{fileSize}</p>
+            <p className="text-sm font-medium break-all">{fileName}</p>
+            <p className="text-sm text-[color:var(--workbench-muted)]">
+              {fileSize}
+            </p>
           </div>
         )}
       </div>

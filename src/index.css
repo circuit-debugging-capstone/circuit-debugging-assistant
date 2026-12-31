@@ -8,3 +8,174 @@ body,
   margin: 0;
   background-color: #030712;
 }
+
+.workbench {
+  --workbench-canvas: #030712;
+  --workbench-surface: #111d35;
+  --workbench-panel: #111d35;
+  --workbench-active: #263653;
+  --workbench-border: #344766;
+  --workbench-fg: #ffffff;
+  --workbench-muted: #98a7bc;
+  --workbench-primary: #00e5ff;
+  --workbench-primary-hover: #33efff;
+  --workbench-on-primary: #000000;
+  --workbench-accent: #00e5ff;
+  --workbench-accent-fill: #176078;
+  --workbench-on-accent: #ffffff;
+  --workbench-message: #344766;
+  min-height: 100vh;
+  color: var(--workbench-fg);
+  background: var(--workbench-canvas);
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+}
+
+.workbench[data-appearance="dark"] {
+  --workbench-canvas: #0e0e0e;
+  --workbench-surface: #141414;
+  --workbench-panel: #1c1c1c;
+  --workbench-active: #2a2a2a;
+  --workbench-border: #434343;
+  --workbench-fg: #e6e6e6;
+  --workbench-muted: #adadad;
+  --workbench-primary: #c5c5c5;
+  --workbench-primary-hover: #dedede;
+  --workbench-on-primary: #141414;
+  --workbench-accent: #dcba90;
+  --workbench-accent-fill: #412c0e;
+  --workbench-on-accent: #ffeedd;
+  --workbench-message: #2a2a2a;
+}
+
+.workbench[data-appearance="light"] {
+  --workbench-canvas: #ffffff;
+  --workbench-surface: #f8f7f4;
+  --workbench-panel: #f1efeb;
+  --workbench-active: #e7e4df;
+  --workbench-border: #d6d2cb;
+  --workbench-fg: #202020;
+  --workbench-muted: #595755;
+  --workbench-primary: #414141;
+  --workbench-primary-hover: #272727;
+  --workbench-on-primary: #ffffff;
+  --workbench-accent: #53606e;
+  --workbench-accent-fill: #b6bec9;
+  --workbench-on-accent: #29323d;
+  --workbench-message: #eef1f4;
+  color-scheme: light;
+}
+
+.workbench-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-right: 1rem;
+  padding-bottom: 0.25rem;
+  gap: 0.25rem 1rem;
+  background: var(--workbench-surface);
+  border-bottom: 1px solid var(--workbench-border);
+}
+
+.appearance-picker {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin: 0 0 0.5rem 1rem;
+  border: 1px solid var(--workbench-border);
+  border-radius: 0.4rem;
+  background: var(--workbench-canvas);
+}
+
+.appearance-picker button {
+  padding: 0.35rem 0.65rem;
+  color: var(--workbench-muted);
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.appearance-picker button[aria-pressed="true"] {
+  background: var(--workbench-active);
+  color: var(--workbench-fg);
+}
+
+.appearance-picker button:focus-visible {
+  outline: 2px solid var(--workbench-accent);
+  outline-offset: 1px;
+}
+
+.workbench-layout {
+  display: grid;
+  min-height: calc(100vh - 5.75rem);
+}
+
+.workbench-sidebar {
+  padding-block: 1.25rem;
+  background: var(--workbench-surface);
+}
+
+.workbench-sidebar h2 {
+  margin: 0 1rem 0.75rem;
+  color: var(--workbench-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.workbench-sidebar li {
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+}
+
+.workbench-sidebar li[aria-current="true"] {
+  background: var(--workbench-active);
+  font-weight: 600;
+}
+
+.workbench-sidebar li span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--workbench-muted);
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
+.workbench-main,
+.workbench-chat {
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.workbench-chat {
+  background: var(--workbench-surface);
+  border-top: 1px solid var(--workbench-border);
+}
+
+.workbench-title {
+  margin-bottom: 1rem;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.2;
+}
+
+.workbench-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 64rem) {
+  .workbench-layout {
+    grid-template-columns: 11.5rem minmax(0, 1fr) minmax(18rem, 24%);
+  }
+
+  .workbench-sidebar {
+    border-right: 1px solid var(--workbench-border);
+  }
+
+  .workbench-chat {
+    border-top: 0;
+    border-left: 1px solid var(--workbench-border);
+  }
+}

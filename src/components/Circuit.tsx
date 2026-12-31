@@ -14,13 +14,13 @@ export default function Circuit({ images, onFileSelect }: CircuitProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <section className="w-120 p-2 flex flex-col h-full bg-[#111D35] rounded-xl">
-      <div className="flex items-center justify-between shrink-0">
+    <section className="flex min-w-0 flex-col rounded-xl bg-[var(--workbench-panel)] p-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">Actual Circuit Photos</h2>
 
         <button
           type="button"
-          className="flex items-center gap-2 text-[#00E5FF] px-3 py-1 font-bold cursor-pointer hover:underline"
+          className="flex cursor-pointer items-center gap-2 px-2 py-1 font-bold text-[color:var(--workbench-accent)] hover:underline"
           onClick={() => fileInputRef.current?.click()}
         >
           <img
@@ -47,17 +47,23 @@ export default function Circuit({ images, onFileSelect }: CircuitProps) {
 
       <div className="my-2 shrink-0" />
 
-      <div className="min-h-0 flex-1 overflow-y-auto border-3 border-dashed border-[#344766] bg-[#030712] p-10 flex flex-col items-center">
-        <p className="text-lg mb-6">Upload a breadboard photo</p>
+      <div className="flex max-h-[30rem] min-h-0 flex-1 flex-col items-center overflow-y-auto border border-dashed border-[var(--workbench-border)] bg-[var(--workbench-canvas)] p-3">
+        <p className="mb-4 text-center text-sm">Upload a breadboard photo</p>
 
         {images.map((image, idx) => (
           <div
             key={`${image.name}-${idx}`}
-            className="border border-[#344766] p-3 w-full mb-5 bg-[#111D35] rounded-lg"
+            className="mb-3 w-full rounded-lg border border-[var(--workbench-border)] bg-[var(--workbench-panel)] p-3 last:mb-0"
           >
-            <img src={image.src} alt={image.name} className="mb-3" />
-            <p className="text-sm font-medium">{image.name}</p>
-            <p className="text-sm text-gray-500">{image.size}</p>
+            <img
+              src={image.src}
+              alt={image.name}
+              className="mx-auto mb-3 max-h-60 object-contain"
+            />
+            <p className="text-sm font-medium break-all">{image.name}</p>
+            <p className="text-sm text-[color:var(--workbench-muted)]">
+              {image.size}
+            </p>
           </div>
         ))}
       </div>
